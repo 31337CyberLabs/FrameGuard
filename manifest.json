@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "FrameGuard Security Scanner",
+  "version": "1.0.0",
+  "description": "Universal security scanner for Next.js, Nuxt, SvelteKit, Astro, Vue, React, Angular and more. Routes, secrets, risk analysis.",
+  "action": {
+    "default_title": "FrameGuard Scanner",
+    "default_panel": "views/sidepanel.html",
+    "default_icon": {
+      "16": "assets/images/icon.png",
+      "32": "assets/images/icon.png",
+      "48": "assets/images/icon.png",
+      "128": "assets/images/icon.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "side_panel": {
+    "default_path": "views/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "assets/images/icon.png",
+    "32": "assets/images/icon.png",
+    "48": "assets/images/icon.png",
+    "128": "assets/images/icon.png"
+  }
+}
